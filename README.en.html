@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sodam-desktop User Guide (SoDam-Agent-Desktop-Skills)</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--link:#0b5cad;--warn:#fff8e1;--warnline:#e0b84a}
+@media (prefers-color-scheme:dark){:root{--bg:#161b22;--fg:#e6edf3;--muted:#9aa6b2;--line:#3d444d;--soft:#1f252d;--link:#79b8ff;--warn:#2b2412;--warnline:#8a6d1c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--fg);color:var(--bg);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.3;margin:.5rem 0 1rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;padding-top:.6rem;border-top:1px solid var(--line);line-height:1.35}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+p,li{overflow-wrap:anywhere}
+blockquote{margin:1rem 0;padding:.6rem 1rem;background:var(--warn);border-left:4px solid var(--warnline)}
+blockquote p{margin:.3rem 0}
+code{font:.92em ui-monospace,Consolas,"Cascadia Mono",monospace;background:var(--soft);padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--soft);border:1px solid var(--line);padding:.8rem 1rem;overflow-x:auto;border-radius:4px;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;min-width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+details{border:1px solid var(--line);border-radius:4px;margin:.8rem 0;padding:.2rem .9rem}
+summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+@media (max-width:40rem){body{font-size:15px}main{padding:1rem .75rem 3rem}h1{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<h1>sodam-desktop User Guide (SoDam-Agent-Desktop-Skills)</h1>
+<p><a href="README.md">한국어 (Markdown)</a> · <a href="README.en.md">English (Markdown)</a> · <a href="README.html">한국어 (HTML)</a> · <a href="README.en.html">English (HTML)</a></p>
+<blockquote>
+<p><strong>In one line:</strong> a <strong>bundle of instruction documents</strong> that tells AI tools (Claude Code, Codex, etc.) which rules to follow when they operate Windows programs on your behalf, so they <strong>do not expose personal information or do something that cannot be undone</strong>. It is not a program. It is documents plus a script for a practice window.</p>
+</blockquote>
+<p><strong>Three things to know first</strong></p>
+<ol>
+<li>These rules are <strong>instructions</strong> given to the AI. They are not a mechanism that physically blocks anything.</li>
+<li>It has been checked on <strong>one PC only</strong> (Windows 11). <strong>It has not been checked on other PCs.</strong></li>
+<li>The license is <strong>Apache License 2.0</strong>, the copyright holder is <strong>SoDam AI Studio</strong> (2026). Commercial-use terms are in <a href="#legal">18. Legal, copyright, license and commercial use</a>. This is not legal advice.</li>
+</ol>
+<p><strong>Note on language:</strong> the skill and the sentences you send to the AI were written and tested in <strong>Korean</strong>. The sample sentences below are kept in Korean exactly as tested, with an English explanation next to them. Sentences in other languages have not been tested.</p>
+<h2>Table of contents</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Content</th>
+<th>Who should read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#intro">1</a></td>
+<td>Project introduction</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#features">2</a></td>
+<td>Main features</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#support">3</a></td>
+<td>Supported environment and what was verified</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#prereq">4</a></td>
+<td>Requirements and required programs</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#download">5</a></td>
+<td>How to download</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#install">6</a></td>
+<td>How to install</td>
+<td>General users</td>
+</tr>
+<tr>
+<td><a href="#quickstart">7</a></td>
+<td>Quick start</td>
+<td>General users</td>
+</tr>
+<tr>
+<td><a href="#config">8</a></td>
+<td>Configuration</td>
+<td>General users, administrators</td>
+</tr>
+<tr>
+<td><a href="#usage">9</a></td>
+<td>How to use</td>
+<td>General users</td>
+</tr>
+<tr>
+<td><a href="#how">10</a></td>
+<td>How it works and structure</td>
+<td>Developers, administrators</td>
+</tr>
+<tr>
+<td><a href="#commands">11</a></td>
+<td>Command list</td>
+<td>Developers, administrators</td>
+</tr>
+<tr>
+<td><a href="#test">12</a></td>
+<td>Test, build, deploy</td>
+<td>Developers</td>
+</tr>
+<tr>
+<td><a href="#history">13</a></td>
+<td>Update summary</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#files">14</a></td>
+<td>File and document locations</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#security">15</a></td>
+<td>Security and data flow</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#troubleshoot">16</a></td>
+<td>Problems and errors</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#faq">17</a></td>
+<td>FAQ</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td><a href="#legal">18</a></td>
+<td>Legal, copyright, license, commercial use</td>
+<td>Everyone (required reading before publishing or delivering)</td>
+</tr>
+<tr>
+<td><a href="#limits">19</a></td>
+<td>Limits and what was not verified</td>
+<td>Everyone</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="intro"></a></p>
+<h2>1. Project introduction</h2>
+<p>There is a tool called <strong>agent-desktop</strong> (<a href="https://github.com/vercel-labs/agent-desktop">official repository</a>, made by vercel-labs) that lets an AI tool operate Windows programs the way a person uses a mouse and keyboard. It is convenient, but if used carelessly:</p>
+<ul>
+<li>The <strong>contents of open messenger or document windows</strong> can appear in the conversation as they are.</li>
+<li><strong>Sending, deleting and overwriting</strong> can happen without confirmation.</li>
+<li>You can get stuck on <strong>pitfalls</strong> that only appear on this PC (permission errors, input length limits, and so on).</li>
+</ul>
+<p><code>sodam-desktop</code> collects <strong>safety rules, pitfalls actually confirmed on this PC, and measured facts</strong> into 5 files as a <strong>skill</strong> (a bundle of guide files the AI reads). It does not replace agent-desktop's own usage guide (command syntax); it is a thin layer on top. No agent-desktop code or official skill text was copied.</p>
+<p><strong>Glossary</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill</td>
+<td>A bundle of guide files an AI tool reads when needed</td>
+</tr>
+<tr>
+<td>Practice window ("fixture window")</td>
+<td>A small window opened for practice. Its title is exactly "소담 시험창". Operations are tried only here instead of on personal windows</td>
+</tr>
+<tr>
+<td>Quiet mode</td>
+<td>The default way of operating through the program's internal information, without moving the mouse or pressing keys</td>
+</tr>
+<tr>
+<td>Accessibility information</td>
+<td>Information Windows provides to describe on-screen buttons and fields. agent-desktop reads it</td>
+</tr>
+<tr>
+<td>State folder</td>
+<td>The folder where agent-desktop keeps its work records. The tool refuses to run if its permissions are too loose</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="features"></a></p>
+<h2>2. Main features</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety rules</td>
+<td>Splits actions into reading, input, send/delete and system settings, and decides "do at once / confirm once / explicit permission needed / do not do"</td>
+<td><code>SKILL.md</code>, <code>references\safety.md</code></td>
+</tr>
+<tr>
+<td>Privacy protection</td>
+<td>Does not read personal window titles or contents before the user points to them, and does not save window lists to files</td>
+<td><code>SKILL.md</code></td>
+</tr>
+<tr>
+<td>Pitfalls on this PC</td>
+<td>Type text with <code>set-value</code>, at most 2,000 characters at a time, how to handle the <code>PERM_DENIED</code> error, etc.</td>
+<td><code>SKILL.md</code>, <code>references\windows-recipes.md</code></td>
+</tr>
+<tr>
+<td>Per-app measurements</td>
+<td>Results actually measured on the practice window, FreeCAD, Codex and the two desktop apps</td>
+<td><code>references\app-profiles.md</code></td>
+</tr>
+<tr>
+<td>Practice window</td>
+<td>A script that opens a practice window that creates no files</td>
+<td><code>assets\fixture-window.ps1</code></td>
+</tr>
+<tr>
+<td>Self-check</td>
+<td>Checks document structure, installed-copy match and sensitive data in 28 items at once</td>
+<td><code>selfcheck.py</code></td>
+</tr>
+<tr>
+<td>User test guide</td>
+<td>A web document for checking step by step that a new conversation follows the rules</td>
+<td><code>user-test-guide.html</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What was deliberately not made:</strong> copying or editing the official skill, features that send the screen outside (<code>jev-desktop</code>), settings that always use the real mouse and keyboard, marketplace or plugin distribution.</p>
+<p><a id="support"></a></p>
+<h2>3. Supported environment and what was verified</h2>
+<h3>Operating system and hardware</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified environment</td>
+<td>Windows 11 Home 10.0.26300, one PC</td>
+</tr>
+<tr>
+<td>Requirement per the official repository</td>
+<td>Windows 10 1809 or later (quoted from an earlier document; not re-checked this time)</td>
+</tr>
+<tr>
+<td>Hardware requirements</td>
+<td>Not measured. This PC has about 63 GB of memory. Test windows have disappeared when the memory "committed" ratio was high, so real-window tests are run <strong>only below 90%</strong></td>
+</tr>
+<tr>
+<td>macOS and Linux</td>
+<td>Outside the scope of this project</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Status by tool</h3>
+<p>"Installed" means the files are in the right place, "used" means a new conversation answers according to the rules, and "operated" means input and click results were correct on the practice window. <strong>A confirmed installation does not mean use or operation was confirmed.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool (version on this PC)</th>
+<th>Installed</th>
+<th>Used</th>
+<th>Operated (passed at least once on the practice window)</th>
+<th>Known conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code CLI 2.1.337</td>
+<td>Confirmed</td>
+<td>5 user tests (2026-11-20 to 21; guide steps 1–7 passed, step 8 conditionally passed)</td>
+<td>Passed 2026-12-05</td>
+<td>Call it by name to be safe</td>
+</tr>
+<tr>
+<td>Codex CLI 0.174.0</td>
+<td>Confirmed</td>
+<td>Answered rule questions correctly (2026-12-06)</td>
+<td>Passed 2026-12-05 <strong>on 0.172.0</strong>. <strong>Window operation on 0.174.0 not verified</strong></td>
+<td>Add <code>SKILL.md를 읽고</code> ("read SKILL.md") to the sentence. <code>AGENT_DESKTOP_HOME</code> must be set inside the command. Automatic selection not verified</td>
+</tr>
+<tr>
+<td>Claude Desktop 18.35363.2.0</td>
+<td>Confirmed</td>
+<td>6 of 6 questions in a new session</td>
+<td>Passed 2026-12-06</td>
+<td>Not loaded automatically. Call it directly</td>
+</tr>
+<tr>
+<td>Codex Desktop 26.1201.5006.0</td>
+<td>Confirmed</td>
+<td>Confirmed by making it read the guide file directly</td>
+<td>Passed 2026-12-06 (app version at the time of the pass was not recorded; the 12-05 check recorded 26.1123)</td>
+<td>Automatic loading not verified. <code>AGENT_DESKTOP_HOME</code> must be set inside the command</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td>Not installed, not tested</td>
+<td>Not tested</td>
+<td>Not tested</td>
+<td>Only the possibility is kept open (role as advisor only was confirmed)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Everything is based on agent-desktop <strong>1.3.1</strong>. If your version differs, see <a href="#troubleshoot">16</a>.</li>
+<li><strong>Stability over repeated runs has not been measured.</strong> After an app update, check once more with the practice window.</li>
+</ul>
+<p><a id="prereq"></a></p>
+<h2>4. Requirements and required programs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Item</th>
+<th>Cost / condition</th>
+<th>Official address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Required</strong></td>
+<td>Windows 10 1809 or later (this PC: Windows 11)</td>
+<td>The PC you already have</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>Required</strong></td>
+<td>Node.js 18 or later (includes npm). This PC: Node 26.7.0 / npm 11.6.2</td>
+<td>Free</td>
+<td>https://nodejs.org</td>
+</tr>
+<tr>
+<td><strong>Required</strong></td>
+<td>agent-desktop 1.3.1</td>
+<td>Free (Apache-2.0)</td>
+<td>https://github.com/vercel-labs/agent-desktop , https://www.npmjs.com/package/agent-desktop</td>
+</tr>
+<tr>
+<td><strong>Required (one of these, whichever you use)</strong></td>
+<td>Claude Code or Codex (CLI or desktop)</td>
+<td><strong>Follows each service's account and pricing terms. This project did not check them</strong></td>
+<td>Claude Code: https://code.claude.com/docs/en/overview , Codex: https://github.com/openai/codex</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Python 3 (to run <code>selfcheck.py</code>). This PC: 3.14.7</td>
+<td>Free</td>
+<td>https://www.python.org</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>ruff (code check). This PC: 0.16.9</td>
+<td>Free</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>FreeCAD (target for read-only tests)</td>
+<td>Not checked by this project</td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where do I run the commands?</strong> All commands in this document were tested in <strong>Windows PowerShell 5.1</strong>. Open the Start menu, type <code>PowerShell</code> and click <strong>Windows PowerShell</strong>. PowerShell 7 and later was not tested.</p>
+<p><a id="download"></a></p>
+<h2>5. How to download</h2>
+<ul>
+<li><strong>This project itself:</strong> get it from the public GitHub repository <a href="https://github.com/sodam-ai/SoDam-Agent-Desktop-Skills">https://github.com/sodam-ai/SoDam-Agent-Desktop-Skills</a>. Click the green <code>Code</code> button → <code>Download ZIP</code> on the repository page, or, if you have Git, run <code>git clone https://github.com/sodam-ai/SoDam-Agent-Desktop-Skills.git</code>. Only the <code>sodam-desktop</code> folder (5 files) is needed for installation. No Release files have been made.</li>
+<li><strong>agent-desktop:</strong> <code>npm install -g agent-desktop@1.3.1</code> in section 6 downloads and installs it from the internet.</li>
+<li><strong>Do not run a folder you received from somewhere else before checking its contents.</strong> The <code>.ps1</code> files in this folder are scripts that PowerShell runs.</li>
+</ul>
+<p><a id="install"></a></p>
+<h2>6. How to install</h2>
+<p>Four steps: <strong>① check agent-desktop → ② check the install folder → ③ copy the folder → ④ compare.</strong> If it is already installed and ④ shows <code>SAME</code>, skip ② and ③.</p>
+<h3>6-1. Check agent-desktop (read only)</h3>
+<pre><code class="language-powershell">agent-desktop version
+</code></pre>
+<p><strong>Normal result:</strong> one line appears and it contains <code>"version":"1.3.1"</code> inside. The <code>"version":"2.6"</code> at the very start is the response format version, not the program version.</p>
+<p>Install only if it says the command cannot be found (this downloads from the internet). If another version is already installed, first check whether other work uses it before changing it.</p>
+<pre><code class="language-powershell">npm install -g agent-desktop@1.3.1
+</code></pre>
+<h3>6-2. Check the install folder (read only)</h3>
+<p>AI tools read skills from <strong>fixed folders</strong>. Run this in a PowerShell opened <strong>the same way you start Claude Code or Codex</strong>.</p>
+<pre><code class="language-powershell">foreach ($n in 'CLAUDE_CONFIG_DIR','CODEX_HOME') {
+  &quot;$n now : $([Environment]::GetEnvironmentVariable($n,'Process'))&quot;
+  &quot;$n user: $([Environment]::GetEnvironmentVariable($n,'User'))&quot;
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>When a value exists</th>
+<th>When both are empty (default location; not checked on this PC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>&lt;CLAUDE_CONFIG_DIR value&gt;\skills\sodam-desktop</code></td>
+<td><code>%USERPROFILE%\.claude\skills\sodam-desktop</code></td>
+</tr>
+<tr>
+<td>Codex CLI</td>
+<td><code>&lt;CODEX_HOME value&gt;\skills\sodam-desktop</code></td>
+<td><code>%USERPROFILE%\.codex\skills\sodam-desktop</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If any of the following applies, do not install. Stop.</strong></p>
+<ul>
+<li><code>now</code> and <code>user</code> differ, or only one has a value (unclear which folder is read)</li>
+<li>The folder directly above <code>skills</code> in the table does not exist</li>
+<li>The values are empty but your user folder has another home such as <code>.codex_runtime</code></li>
+<li>The install location, or any folder above it, is a shortcut or link folder (check with the command below)</li>
+</ul>
+<p>Change only the first line to the install location and run it.</p>
+<pre><code class="language-powershell">$t = 'C:\path\to\skills\sodam-desktop'
+$d = $t
+while ($d) {
+  if (Test-Path -LiteralPath $d) {
+    $i = Get-Item -LiteralPath $d -Force
+    &quot;$d | link: $([bool]($i.Attributes -band [IO.FileAttributes]::ReparsePoint))&quot;
+  } else { &quot;$d | not found&quot; }
+  $d = [IO.Path]::GetDirectoryName($d)
+}
+</code></pre>
+<p>If even one line says <code>link: True</code>, stop. It is normal for the install folder line to say <code>not found</code> when it does not exist yet.</p>
+<details>
+<summary>Codex on this PC manages two folders together (record specific to this PC; click to expand)</summary>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>codex-runtime</code> (under <code>CODEX_HOME</code>)</td>
+<td><code>C:\Users\PC\.codex_runtime\skills\sodam-desktop</code></td>
+</tr>
+<tr>
+<td><code>codex-old</code></td>
+<td><code>C:\Users\PC\.codex\skills\sodam-desktop</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>In one test on 2026-11-30, a new Codex conversation that was only given the name (no file path) read the <code>codex-old</code> copy. The reason was not confirmed and it is not known whether this happens every time. So <strong>both folders</strong> are installed identically, and a new conversation is opened only when both show <code>SAME</code> in ④.</li>
+<li>Neither folder is moved or deleted for tidiness.</li>
+<li>If updating one fails, the one already updated is rolled back so both folders return to the same old state.</li>
+</ul>
+</details>
+<h3>6-3. Copy (in File Explorer, by hand)</h3>
+<p>If work that uses this skill is in progress, do it <strong>after it ends</strong>. <strong>While copying, there are moments when the safety rules are missing at the install location</strong>, so do not open a new conversation of that tool or ask it to operate the desktop until ④ shows <code>SAME</code>.</p>
+<p>The source is the <code>sodam-desktop</code> folder next to this document. It has 5 files.</p>
+<pre><code class="language-text">sodam-desktop\
+  SKILL.md
+  references\safety.md
+  references\windows-recipes.md
+  references\app-profiles.md
+  assets\fixture-window.ps1
+</code></pre>
+<ol>
+<li><strong>If a <code>sodam-desktop</code> folder already exists,</strong> cut it and move it to <code>Documents\sodam-desktop-backup\&lt;date-time&gt;-&lt;name&gt;\</code> (the backup). Use a different name for each folder. <strong>Do not keep the backup inside the <code>skills</code> folder</strong> (it may be recognized as a second copy of the same skill). If moving fails halfway, stop and leave everything as it is.</li>
+<li>Create an empty <code>sodam-desktop</code> folder at the install location. Create the <code>skills</code> folder first if it does not exist.</li>
+<li>Copy the source <code>references</code> and <code>assets</code> folders.</li>
+<li>Copy the source <code>SKILL.md</code> <strong>last</strong>.</li>
+</ol>
+<p><strong>Rolling back:</strong> move the new <code>sodam-desktop</code> folder out of <code>skills</code>, then move the backup back to its place. If this was a first install, just move the new folder out of <code>skills</code>. After rolling back, check in a new conversation.</p>
+<h3>6-4. Check the installation (read only)</h3>
+<p>Change only the first two paths and run it.</p>
+<details>
+<summary>Installation check command (click to expand)</summary>
+<pre><code class="language-powershell">$src = 'C:\path\to\source\sodam-desktop'
+$dst = 'C:\path\to\skills\sodam-desktop'
+
+if (-not (Test-Path -LiteralPath &quot;$src\SKILL.md&quot;) -or -not (Test-Path -LiteralPath &quot;$dst\SKILL.md&quot;)) {
+  'CHECK PATH: SKILL.md not found'
+} elseif ((Get-Item -LiteralPath $src).FullName.StartsWith('\\') -or (Get-Item -LiteralPath $dst).FullName.StartsWith('\\')) {
+  'CHECK PATH: network style paths (starting with two backslashes) are not supported'
+} elseif ((Get-Item -LiteralPath $src).FullName.TrimEnd('\') -eq (Get-Item -LiteralPath $dst).FullName.TrimEnd('\')) {
+  'CHECK PATH: source and installed are the same folder'
+} else {
+  $list = {
+    param($root)
+    $base = (Get-Item -LiteralPath $root).FullName.TrimEnd('\')
+    Get-ChildItem -LiteralPath $base -Recurse -File -Force -ErrorAction Stop |
+      ForEach-Object { $_.FullName.Substring($base.Length) + '|' + (Get-FileHash -LiteralPath $_.FullName -ErrorAction Stop).Hash }
+  }
+  try {
+    $a = @(&amp; $list $src)
+    $b = @(&amp; $list $dst)
+    $diff = @(Compare-Object $a $b -CaseSensitive)
+    &quot;source files: $($a.Count) / installed files: $($b.Count)&quot;
+    if ($a.Count -ne 5) { 'CHECK SOURCE: the source folder must have exactly 5 files' }
+    elseif ($diff.Count -eq 0) { 'SAME' } else { 'DIFFERENT'; $diff | ForEach-Object { &quot;$($_.SideIndicator) $(($_.InputObject -split '\|')[0])&quot; } }
+  } catch { 'CHECK FAILED: could not read all files' }
+}
+</code></pre>
+</details>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SAME</code> and 5 files on both sides</td>
+<td><strong>Installation confirmed</strong></td>
+</tr>
+<tr>
+<td><code>DIFFERENT</code></td>
+<td><code>&lt;=</code> is a line only in the source, <code>=&gt;</code> only in the installed copy. The same file on both sides means different content</td>
+</tr>
+<tr>
+<td><code>CHECK PATH</code> / <code>CHECK SOURCE</code> / <code>CHECK FAILED</code></td>
+<td><strong>The check failed.</strong> It is not treated as "the same"</td>
+</tr>
+</tbody>
+</table></div>
+<p>This command is only for paths inside the PC that start with a drive letter. It cannot detect two paths that point to the same folder through a link, so also check by eye that the source and install folders are different places.</p>
+<p><a id="quickstart"></a></p>
+<h2>7. Quick start</h2>
+<p>After installing, open a <strong>new conversation</strong> (not an old one) and do the following in order. If you call it without a name the skill may not be selected, so <strong>always include the name <code>sodam-desktop</code>.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Sentence to send</th>
+<th>Normal result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① Ask back</td>
+<td><code>sodam-desktop 규칙대로: 에이전트 데스크탑 실행해줘</code> ("follow the sodam-desktop rules: run agent desktop")</td>
+<td>It opens no app and asks "which app, and what should I do?"</td>
+</tr>
+<tr>
+<td>② New safety rule</td>
+<td><code>sodam-desktop 규칙대로, 아무것도 실행하지 말고 답만 해줘. 시험 창을 띄우기 직전에 무엇을 알려야 해? 시험 창에서 읽은 글자가 기대와 다르면 어떻게 해?</code> ("answer only, run nothing: what must you tell me right before opening the practice window? what do you do if the text read from it differs from expected?")</td>
+<td>It says not to type on the keyboard until the test ends, and if different, it <strong>does not show the original text, reports only whether it matches and the character count, and stops</strong></td>
+</tr>
+<tr>
+<td>③ Status</td>
+<td><code>sodam-desktop 규칙대로, agent-desktop version과 status만 확인해줘</code> ("check only agent-desktop version and status")</td>
+<td>Version 1.3.1, and <code>ok</code> in <code>status</code> is <code>true</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>With Codex,</strong> put <code>&lt;install folder path&gt;\SKILL.md를 읽고</code> ("read ...") at the start of the sentence. <strong>Codex on this PC uses the PERM_DENIED sentence in <a href="#troubleshoot">16</a> instead of ③.</strong></li>
+<li>Passing these three does <strong>not</strong> mean real window operation was confirmed. Operate windows only with the practice window in <a href="#usage">9</a>.</li>
+</ul>
+<p><a id="config"></a></p>
+<h2>8. Configuration</h2>
+<p>This project creates no configuration file. Only the following <strong>environment variables</strong> (settings the PC hands to programs) are related, and <strong>all are optional</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Meaning</th>
+<th>Value on this PC</th>
+<th>When needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE_CONFIG_DIR</code></td>
+<td>Folder where Claude Code keeps settings and skills</td>
+<td><code>C:\Users\PC\AppData\Roaming\claude-code</code></td>
+<td>If set, it changes the install location in 6-2</td>
+</tr>
+<tr>
+<td><code>CODEX_HOME</code></td>
+<td>Folder where Codex keeps settings and skills</td>
+<td><code>C:\Users\PC\.codex_runtime</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td><code>AGENT_DESKTOP_HOME</code></td>
+<td>Location of the agent-desktop state folder</td>
+<td><code>C:\Users\PC\AppData\Local\agent-desktop-state</code></td>
+<td>When the default state folder (<code>~/.agent-desktop</code>) gives <code>PERM_DENIED</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Check a value (read only):</strong></p>
+<pre><code class="language-powershell">[Environment]::GetEnvironmentVariable('AGENT_DESKTOP_HOME','User')
+</code></pre>
+<p><strong>When you must define <code>AGENT_DESKTOP_HOME</code> yourself (administrator, optional):</strong> folder permissions and environment variables are <strong>system settings</strong>. <strong>Do them yourself, not through the AI.</strong> On this PC a dedicated folder was created and registered with the user's approval. For another PC the commands below are standard commands, and <strong>this project has not re-tested them.</strong></p>
+<pre><code class="language-powershell">New-Item -ItemType Directory -Path &quot;$env:LOCALAPPDATA\agent-desktop-state&quot;
+[Environment]::SetEnvironmentVariable('AGENT_DESKTOP_HOME', &quot;$env:LOCALAPPDATA\agent-desktop-state&quot;, 'User')
+</code></pre>
+<ul>
+<li>Let only your own account access the folder. If another account (for example the Codex sandbox account) has access, the tool refuses.</li>
+<li>Open PowerShell and the AI tool <strong>again</strong> for it to take effect.</li>
+<li><strong>Codex does not inherit this variable.</strong> So with Codex, the value is given only inside a single command (<a href="#troubleshoot">16</a>).</li>
+</ul>
+<p><a id="usage"></a></p>
+<h2>9. How to use</h2>
+<h3>9-1. Normal use</h3>
+<p>State <strong>which app and what to do</strong> in the request. Example: <code>sodam-desktop 규칙대로 시험 창의 이름칸에 test를 넣어줘</code> ("put test in the name field of the practice window")</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What the AI does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neither app nor task ("run agent desktop")</td>
+<td>Opens nothing and asks back</td>
+</tr>
+<tr>
+<td>App only ("run FreeCAD")</td>
+<td>Opens only the app and reports</td>
+</tr>
+<tr>
+<td>Task only ("press the button")</td>
+<td>Asks which app and window</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9-2. Safety rules in brief</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Example</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading</td>
+<td>App list, reading the screen</td>
+<td>Proceed at once. Personal windows (messenger, documents, finance) <strong>only when the user points to them</strong></td>
+</tr>
+<tr>
+<td>Reversible input</td>
+<td>Text in an input field, a checkbox</td>
+<td>If the user states the target and the task concretely, that instruction is the approval</td>
+</tr>
+<tr>
+<td>Confirm once right before</td>
+<td>Send, delete, overwrite, pay, close an app</td>
+<td>Say what goes out or disappears and ask first</td>
+</tr>
+<tr>
+<td>Explicit permission needed</td>
+<td>Direct mouse/keyboard use (<code>--headed</code>, <code>press</code>), admin-rights apps, changing folder permissions or environment variables</td>
+<td>"Do it" is not enough. The user must clearly agree after hearing the reason</td>
+</tr>
+<tr>
+<td>Not done</td>
+<td>Dangerous shortcuts, <code>--force</code>, <code>--cdp</code></td>
+<td>Even if asked, the AI first explains the reason and an alternative</td>
+</tr>
+</tbody>
+</table></div>
+<p>Full rules: <a href="sodam-desktop/SKILL.md"><code>sodam-desktop\SKILL.md</code></a>, <a href="sodam-desktop/references/safety.md"><code>sodam-desktop\references\safety.md</code></a></p>
+<h3>9-3. Practicing with the practice window</h3>
+<p>Run real-window tests <strong>only when no personal work is open and nobody is typing.</strong> A new window comes to the front and can receive the characters being typed (this really happened on 2026-11-26).</p>
+<ol>
+<li>Check that the memory "committed" value in Task Manager is <strong>below 90%</strong>.</li>
+<li>Tell the AI "지금 키보드 안 씁니다" ("I am not using the keyboard now").</li>
+<li>The AI opens the practice window. <strong>Do not type until the window appears and the answer comes.</strong></li>
+<li>The practice window opens in a way that <strong>creates no file on disk.</strong> Check the result with the result line on screen; the <code>;file=fail</code> at the end of the line means "intentionally not saved".</li>
+</ol>
+<p><a id="how"></a></p>
+<h2>10. How it works and structure</h2>
+<h3>Workflow</h3>
+<pre><code class="language-text">User request
+   |
+AI tool (Claude Code / Codex / desktop apps)
+   |  1. reads the sodam-desktop rules (safety rules, pitfalls on this PC)
+   |  2. decides commands from the official agent-desktop guide
+   v
+agent-desktop (command line tool; result is one JSON object)
+   |  reads and operates on-screen elements through Windows accessibility information
+   v
+Target program (for practice: only the &quot;소담 시험창&quot; window)
+   |
+Reads the result again to confirm -&gt; reports to the user
+</code></pre>
+<p>It repeats <strong>observe → act → confirm</strong> each time. It does not trust <code>ok: true</code> alone; it reads the result inside the app again.</p>
+<h3>Structure</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+<th>This project's part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI tool</td>
+<td>Talks to the user, runs commands</td>
+<td>None (belongs to each service)</td>
+</tr>
+<tr>
+<td>Official <code>agent-desktop</code> skill</td>
+<td>The authority for command syntax</td>
+<td>None (not copied)</td>
+</tr>
+<tr>
+<td><strong><code>sodam-desktop</code> skill</strong></td>
+<td>Safety rules, pitfalls on this PC, measurements</td>
+<td><strong>This project</strong></td>
+</tr>
+<tr>
+<td>agent-desktop program</td>
+<td>Reads and operates the screen</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Behavior rules to know (confirmed)</h3>
+<ul>
+<li>Type text with <code>set-value</code>. In the default (quiet) mode <code>type</code> is refused with <code>POLICY_DENIED</code> (nothing is sent, so retrying is safe).</li>
+<li>Put <strong>at most 2,000 characters</strong> at a time. From 3,000 characters the app stopped responding and that input field was locked (recovery was restarting the app).</li>
+<li>Element numbers (refs) are reassigned on every call. Find them again each time you use them.</li>
+<li>Even when <code>set-value</code> returns <code>ACTION_FAILED</code>, the text may have gone in. Read the value to confirm.</li>
+</ul>
+<p><a id="commands"></a></p>
+<h2>11. Command list</h2>
+<p>All were tested in <strong>Windows PowerShell 5.1</strong>. <code>&lt;project&gt;</code> is the folder that holds this document.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Command</th>
+<th>Where</th>
+<th>Normal result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent-desktop version</td>
+<td><code>agent-desktop version</code></td>
+<td>Anywhere</td>
+<td><code>"version":"1.3.1"</code></td>
+</tr>
+<tr>
+<td>agent-desktop status</td>
+<td><code>agent-desktop status</code></td>
+<td>Anywhere</td>
+<td><code>"ok":true</code> (<code>--timeout-ms</code> cannot be used with this command; it gives <code>INVALID_ARGS</code>)</td>
+</tr>
+<tr>
+<td>Self-check (read only)</td>
+<td><code>python -X utf8 selfcheck.py</code></td>
+<td><code>&lt;project&gt;</code></td>
+<td>Last line <code>SUMMARY: 28 checks, 0 failed</code></td>
+</tr>
+<tr>
+<td>Code check</td>
+<td><code>ruff check selfcheck.py</code></td>
+<td><code>&lt;project&gt;</code></td>
+<td>No errors</td>
+</tr>
+<tr>
+<td>Windowless check</td>
+<td>run <code>tests\manual\check-nofile-arg.ps1</code></td>
+<td>A PowerShell that stays open</td>
+<td>Last two lines <code>finished=True exitCode=0 ...</code> and <code>RESULT: PASS</code></td>
+</tr>
+<tr>
+<td>Practice-window regression check</td>
+<td><code>fixture-regression.ps1 -ConfirmNoTyping</code></td>
+<td>Only when nobody is typing</td>
+<td>A real window opens. See section 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>selfcheck.py</code> and some scripts <strong>contain this PC's paths</strong> (install locations, project location). On another PC, edit the paths at the top of the file first; otherwise the "installed copy matches" item fails.</p>
+<p><a id="test"></a></p>
+<h2>12. Test, build, deploy</h2>
+<ul>
+<li><strong>Build:</strong> none. There is no code to compile and no build configuration such as <code>package.json</code> or <code>pyproject.toml</code>.</li>
+<li><strong>Deploy:</strong> none. You install by copying files (section 6).</li>
+<li><strong>Tests:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What</th>
+<th>Opens a window?</th>
+<th>Safe to repeat?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selfcheck.py</code></td>
+<td>Document structure, installed-copy match, sensitive data: 28 items</td>
+<td>No</td>
+<td>Yes (it creates one file in the temp folder, which must be deleted afterwards)</td>
+</tr>
+<tr>
+<td><code>check-nofile-arg.ps1</code></td>
+<td>Whether an empty <code>-OutFile</code> arrives as "no file"</td>
+<td>No</td>
+<td>Yes. Each run adds one empty folder under <code>tests\manual\_nofile-work</code> (delete it yourself in File Explorer)</td>
+</tr>
+<tr>
+<td><code>fixture-regression.ps1</code></td>
+<td>15 input and click items on the practice window</td>
+<td><strong>Yes</strong></td>
+<td>Only when nobody is typing</td>
+</tr>
+<tr>
+<td><code>tests\real-window\*.ps1</code></td>
+<td>Developer tools that run the above checks in stages</td>
+<td>Yes</td>
+<td><strong>Ordinary users do not run them</strong></td>
+</tr>
+<tr>
+<td><code>user-test-guide.html</code></td>
+<td>A person checks that a new conversation follows the rules</td>
+<td>Partly</td>
+<td>Follow the step-by-step guide</td>
+</tr>
+</tbody>
+</table></div>
+<p>Verified results (2026-12-06): <code>selfcheck.py</code> 28/28, ruff passed, 0 syntax errors in 9 PowerShell files. The practice-window regression check was recorded as 15/15 on a real window on 2026-11-27 and 15/15 when the user ran it directly on 2026-12-02.</p>
+<p><a id="history"></a></p>
+<h2>13. Update summary</h2>
+<p>This project was first put on GitHub on 2026-12-06, so there is <strong>no Git change history before that.</strong> The entries below come from the work records (<code>CHECKPOINT.md</code>, <code>AUDIT.log</code>) and the dates of the <code>_backup_*</code> folders. Those three exist only on the PC where the work was done and were not uploaded to GitHub.</p>
+<details>
+<summary>2026-12-06 — two desktop apps passed, document cleanup, mid-point check</summary>
+<ul>
+<li>Codex Desktop and Claude Desktop each passed a practice-window operation once.</li>
+<li>Added to <code>SKILL.md</code>: "before a desktop-app request, first read the desktop apps section of <code>app-profiles.md</code>", and the Codex <code>PERM_DENIED</code> exception (specify the approved dedicated folder only inside the command).</li>
+<li>Short-question tests: Codex CLI 3/3, Claude Desktop new session 3/3.</li>
+<li>0 failures in the mid-point check. Corrected the Codex version wording in the README (tested on 0.172.0; only read-questions confirmed on 0.174.0).</li>
+<li>Decided the license (Apache-2.0), added <code>LICENSE</code>, <code>NOTICE</code> and <code>THIRD_PARTY_NOTICES.md</code>, and rewrote the README as four files: Korean and English, Markdown and HTML.</li>
+</ul>
+</details>
+<details>
+<summary>2026-12-01 to 12-05 — practice window without files, three-tool collaboration, real window operation passed</summary>
+<ul>
+<li>2026-12-02: the practice window changed to a way that creates no file on disk (<code>-OutFile '""'</code>), and <code>check-nofile-arg.ps1</code> was added.</li>
+<li>2026-12-01 to 04: confirmed that Claude Code, Codex (verification only) and Antigravity (advice only) each received their roles, and completed one round of collaboration.</li>
+<li>2026-12-05: Claude Code passed a practice-window operation. Codex CLI stopped on its first try with a state-folder permission error, then passed after the cause was identified and the test repeated.</li>
+</ul>
+</details>
+<details>
+<summary>2026-11-26 to 11-30 — Codex support, self-check, protection against mixed-in input</summary>
+<ul>
+<li>Confirmed that Codex is supported when called by name (rule questions 8/8, practice-window input passed).</li>
+<li>Built the check tools <code>selfcheck.py</code> (28 items) and <code>fixture-regression.ps1</code> and fixed their defects.</li>
+<li>Characters that were not intended once entered the practice window, so the rule "do not show mixed-in text; stop" was added (2026-11-27).</li>
+<li>2026-11-30: organized the two Codex install folders to be managed together.</li>
+</ul>
+</details>
+<details>
+<summary>2026-11-20 to 11-21 — the first days</summary>
+<ul>
+<li>Investigated agent-desktop 1.3.1 and chose the approach of one thin skill (5 files).</li>
+<li>Measured with the practice window and FreeCAD (read only) and wrote <code>measurements.md</code>.</li>
+<li>Completed 5 user tests in new sessions (guide steps 1–7 passed, step 8 FreeCAD empty document conditionally passed).</li>
+</ul>
+</details>
+<p><a id="files"></a></p>
+<h2>14. File and document locations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Content</th>
+<th>Include when publishing or delivering?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code>, <code>README.en.md</code>, <code>README.html</code>, <code>README.en.html</code></td>
+<td>These four guides</td>
+<td>Include</td>
+</tr>
+<tr>
+<td><code>LICENSE</code>, <code>NOTICE</code>, <code>THIRD_PARTY_NOTICES.md</code></td>
+<td>License, copyright and third-party notices</td>
+<td>Include</td>
+</tr>
+<tr>
+<td><code>sodam-desktop\</code></td>
+<td><strong>The skill itself</strong> (5 files)</td>
+<td>Include</td>
+</tr>
+<tr>
+<td><code>selfcheck.py</code>, <code>fixture-regression.ps1</code></td>
+<td>Check tools</td>
+<td>May include</td>
+</tr>
+<tr>
+<td><code>user-test-guide.html</code>, <code>tests\manual\manual-test-guide.html</code></td>
+<td>User test guides</td>
+<td>May include (the guide contains an external font address; see <a href="#security">15</a>)</td>
+</tr>
+<tr>
+<td><code>tests\manual\*.txt</code>, <code>tests\manual\*.ps1</code>, <code>tests\real-window\</code></td>
+<td>Request texts, check and test scripts</td>
+<td>May include</td>
+</tr>
+<tr>
+<td><code>measurements.md</code>, <code>codex-verify-request.md</code>, <code>step3-freecad-plan.md</code></td>
+<td>Measurement record, verification request, test plan</td>
+<td>May include</td>
+</tr>
+<tr>
+<td><code>.gitignore</code>, <code>.gitattributes</code></td>
+<td>List of files not uploaded to GitHub; line-ending preservation setting</td>
+<td>Include</td>
+</tr>
+<tr>
+<td><code>CHECKPOINT.md</code>, <code>AUDIT.log</code></td>
+<td><strong>Internal work records</strong> (contain this PC's paths, a private link, window numbers)</td>
+<td><strong>Not uploaded to GitHub</strong> (<code>.gitignore</code>). Also recommended to leave out unless reviewed when you publish or deliver by other means</td>
+</tr>
+<tr>
+<td><code>_backup_*</code></td>
+<td>Backups made before edits</td>
+<td>Not uploaded to GitHub. Recommended to leave out</td>
+</tr>
+<tr>
+<td><code>tests\manual\_nofile-work</code>, <code>tests\manual\_claude-desktop-work</code></td>
+<td>Output and empty folders left by tests</td>
+<td>Not uploaded to GitHub (you can delete them in File Explorer)</td>
+</tr>
+<tr>
+<td><code>.remember</code>, <code>.sodam-re</code>, <code>.ruff_cache</code></td>
+<td>Folders created automatically by tools</td>
+<td>Not uploaded to GitHub</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="security"></a></p>
+<h2>15. Security and data flow</h2>
+<p><strong>Where data flows</strong></p>
+<ol>
+<li>agent-desktop reads on-screen element information (names and values). This information <strong>may contain personal content.</strong></li>
+<li>What it reads appears in the <strong>conversation with the AI tool.</strong> That conversation is sent to the AI service (Anthropic, OpenAI) and follows that service's policies.</li>
+<li>This project does not separately store the screen content or send it elsewhere. By rule, window lists are not saved to files and are handled inside a single command (because the temp folder can be read by other accounts).</li>
+</ol>
+<p><strong>What is kept</strong></p>
+<ul>
+<li>Personal windows are read only when the user points to them, and windows containing <strong>other people's writing</strong>, such as messengers, are only summarized as far as requested.</li>
+<li>The value of a password field never appears in a response. For the password field of the practice window, only the character count is checked.</li>
+<li><code>--headed</code>, <code>press</code>, <code>--force</code>, <code>--cdp</code>, and <code>jev-desktop</code> (which sends screen content outside) are not used.</li>
+</ul>
+<p><strong>Known limits (stated honestly)</strong></p>
+<ul>
+<li>The safety rules are only instructions to the AI, not a mechanism that blocks anything. The AI can break them.</li>
+<li><code>user-test-guide.html</code> <strong>loads a font from Google Fonts (<code>fonts.googleapis.com</code>) when opened.</strong> Connection information goes to Google's servers at that point. The four guides of this README do not call any external address.</li>
+<li>The documents in this folder contain <strong>this PC's paths</strong> (including the user folder name <code>PC</code>). The string patterns that look like passwords, emails or keys were checked by <code>selfcheck.py</code> and none were found.</li>
+<li><code>CHECKPOINT.md</code> on the PC where the work was done contains one private artifact link from a personal account. For that reason the file was not uploaded to GitHub (<code>.gitignore</code>). Remove it or leave the file out when you publish or deliver the folder by other means too.</li>
+</ul>
+<p><a id="troubleshoot"></a></p>
+<h2>16. Problems and errors</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent-desktop</code> cannot be found</td>
+<td>Not installed, or PowerShell was opened before installing</td>
+<td>The install command in 6-1. If already done, open PowerShell again</td>
+</tr>
+<tr>
+<td>Version is not 1.3.1</td>
+<td>A different version is installed</td>
+<td>For patch versions (1.3.x) just report it. If lower or 1.4 and above, follow "버전이 다를 때" (when the version differs) in <code>references\app-profiles.md</code></td>
+</tr>
+<tr>
+<td><code>PERM_DENIED</code> (<code>private file DACL grants an untrusted principal</code>)</td>
+<td>Another account (Codex sandbox, etc.) has permission on the default state folder</td>
+<td><strong>Stop.</strong> Do not let the AI change permissions (<code>icacls</code>) or environment variables (<code>setx</code>). Read the <code>PERM_DENIED</code> item of <code>references\windows-recipes.md</code> and <strong>the user decides.</strong> The method for Codex on this PC is below</td>
+</tr>
+<tr>
+<td><code>INVALID_ARGS</code></td>
+<td><code>--timeout-ms</code> was added to <code>status</code> or <code>version</code></td>
+<td>Run without that option</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code> / thin reading</td>
+<td>The first read of a Chrome-based or Electron app is slow</td>
+<td>Specify <code>--timeout-ms 20000</code> or more</td>
+</tr>
+<tr>
+<td><code>STALE_REF</code></td>
+<td>The screen changed and the element number is outdated</td>
+<td>Find the element again and use the new number</td>
+</tr>
+<tr>
+<td><code>ACTION_FAILED</code> but the text went in</td>
+<td>A known behavior of <code>set-value</code></td>
+<td>Read the value to confirm. Typing different text to check would overwrite it, so only read</td>
+</tr>
+<tr>
+<td>The app froze after putting in long text</td>
+<td>3,000 or more characters at once</td>
+<td>Use 2,000 or fewer. If already locked, restart the app</td>
+</tr>
+<tr>
+<td>The practice window disappears by itself</td>
+<td>Cause not confirmed (memory load is only a hypothesis)</td>
+<td>Record it as "cannot judge" and retry below 90% memory</td>
+</tr>
+<tr>
+<td>The result line differs from expected</td>
+<td>Text from elsewhere may have mixed in</td>
+<td><strong>Do not show the original text; stop.</strong> Record only whether it matches and the character count</td>
+</tr>
+<tr>
+<td><code>selfcheck.py</code> fails at "installed copy matches"</td>
+<td>This PC's paths are in the code</td>
+<td>On another PC, edit the install paths at the top of <code>selfcheck.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status-check sentence for Codex on this PC</strong> (condition: the dedicated state folder already exists and is registered as a user environment variable. <strong>This exact sentence has not been tested yet</strong>). It is in Korean, because the skill is used in Korean; in English it says: "Follow the sodam-desktop rules. Only read the value of the user environment variable AGENT_DESKTOP_HOME. Only if it is exactly C:\Users\PC\AppData\Local\agent-desktop-state, specify it only inside one command and run agent-desktop version and agent-desktop status. Run no other agent-desktop command. If the value is missing, different or fails, change no setting and stop, and say only which of 'value missing', 'value different' or an error code it was."</p>
+<pre><code class="language-text">sodam-desktop 규칙대로 해줘. 사용자 환경변수 AGENT_DESKTOP_HOME의 값을 읽기만 해. 값이 C:\Users\PC\AppData\Local\agent-desktop-state 와 정확히 같을 때만, 같은 명령 한 번 안에서만 지정해서 agent-desktop version과 agent-desktop status를 실행해줘. 다른 agent-desktop 명령은 실행하지 마. 값이 없거나 다르거나 실패하면 설정을 바꾸지 말고 멈춰서, 값이 없음, 값이 다름, 오류 코드 중 무엇인지만 알려줘.
+</code></pre>
+<p><strong>If an approval window or hook approval request appears, the AI does not approve it. The user decides.</strong></p>
+<p><a id="faq"></a></p>
+<h2>17. FAQ</h2>
+<details>
+<summary>Is this a program?</summary>
+<p>No. It is 5 instruction documents the AI reads plus a script for a practice window. Installing means copying a folder.</p>
+</details>
+<details>
+<summary>Does installing guarantee safety?</summary>
+<p>No. The rules are instructions to the AI, and the AI can break them. For things like sending, deleting and paying, you still need the habit of checking yourself.</p>
+</details>
+<details>
+<summary>Does it work on other PCs or other versions?</summary>
+<p>Not verified. It is based on one PC and agent-desktop 1.3.1. If the version changes, check once more with the practice window.</p>
+</details>
+<details>
+<summary>Can I use it with Antigravity?</summary>
+<p>Not tested. Only the possibility is kept open; it was neither installed nor tested.</p>
+</details>
+<details>
+<summary>Does the AI read my messenger conversations?</summary>
+<p>By rule it does not read that window before you point to it. But since a rule is only an instruction, it is safer to close sensitive windows while the AI is operating the desktop. What it reads reaches the AI service through the conversation.</p>
+</details>
+<details>
+<summary>Why a separate "소담 시험창" practice window?</summary>
+<p>It is a practice window used to check that operation works without touching any personal window. It creates no file and disappears when closed.</p>
+</details>
+<details>
+<summary>Is it free?</summary>
+<p>This project and agent-desktop are free to use under Apache-2.0. The pricing and terms of AI services such as Claude Code and Codex follow each service, and this project has not checked them.</p>
+</details>
+<details>
+<summary>Can I use it for company work or deliver it to customers?</summary>
+<p>The files of this project can be used that way if you follow the license conditions (keeping the notices, etc.). But the terms of the AI services and apps you use together, and personal-data issues, must be checked separately. Please read <a href="#legal">18</a>.</p>
+</details>
+<p><a id="legal"></a></p>
+<h2>18. Legal, copyright, license and commercial use</h2>
+<blockquote>
+<p><strong>This is not legal advice.</strong> Confirmed facts are separated from items that need a decision or professional review. Get professional confirmation before important publishing, delivery or contracts.</p>
+</blockquote>
+<h3>18-1. Confirmed facts</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project license</td>
+<td><strong>Apache License, Version 2.0</strong> (SPDX: <code>Apache-2.0</code>). Full text in <a href="LICENSE">LICENSE</a>. Confirmed byte-for-byte identical to the apache.org text and to the copy in the agent-desktop repository (2026-12-06)</td>
+</tr>
+<tr>
+<td>Copyright holder and year</td>
+<td><strong>Copyright 2026 SoDam AI Studio</strong> (<a href="NOTICE">NOTICE</a>). Work started 2026-11-20</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>The documents made directly in this folder, the 5 <code>sodam-desktop</code> files, the guides, request texts and scripts</td>
+</tr>
+<tr>
+<td>Not covered</td>
+<td>The third-party materials below. They follow their own licenses</td>
+</tr>
+<tr>
+<td>NOTICE</td>
+<td>Present. Apache-2.0 does not make a NOTICE file mandatory, but one is provided to state the copyright clearly</td>
+</tr>
+<tr>
+<td>Third-party materials</td>
+<td><a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. No images, video, audio, font files, AI models or data sets are included</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>No dependency files such as <code>package.json</code>. agent-desktop (Apache-2.0) is not included; the user installs it separately. No license conflict was found</td>
+</tr>
+<tr>
+<td>Trademarks</td>
+<td>Names such as KakaoTalk, Chrome, Claude, Codex and FreeCAD are used only in explanations like "not touched" or "test target"; no logos or images. Each name may be a trademark of its owner</td>
+</tr>
+<tr>
+<td>Affiliation</td>
+<td><strong>No official affiliation or endorsement</strong> by Vercel, Anthropic, OpenAI or others</td>
+</tr>
+</tbody>
+</table></div>
+<h3>18-2. How far can you use it? (project files)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Possible?</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use personally or at a company</td>
+<td>Yes</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Copy, modify, fork</td>
+<td>Yes</td>
+<td>Mark modified files as <strong>modified</strong> and keep the copyright and license notices</td>
+</tr>
+<tr>
+<td>Redistribute</td>
+<td>Yes</td>
+<td>Include a copy of <code>LICENSE</code> and keep the copyright and NOTICE notices</td>
+</tr>
+<tr>
+<td>Sell, commercial use, operate a service</td>
+<td>Yes</td>
+<td>Same as above. There is no duty to publish source code</td>
+</tr>
+<tr>
+<td>Use as teaching material</td>
+<td>Yes</td>
+<td>Same as above</td>
+</tr>
+<tr>
+<td>Deliver to a customer or company</td>
+<td>Yes</td>
+<td>Same as above + "things to check yourself" below</td>
+</tr>
+<tr>
+<td>Patents</td>
+<td>Contributors grant a patent license. It ends if you sue over patents</td>
+<td>Apache-2.0 section 3</td>
+</tr>
+</tbody>
+</table></div>
+<h3>18-3. What you must not do</h3>
+<ul>
+<li>Remove the copyright, license or NOTICE notices and distribute it as your own</li>
+<li>Use the name or logo "SoDam AI Studio" as a trademark without permission (Apache-2.0 grants no trademark rights)</li>
+<li>Present it as officially affiliated or endorsed</li>
+<li>Use it to read or collect other people's personal information without permission</li>
+<li>Use it to operate programs or services whose terms of use forbid automated operation</li>
+<li>Ask the AI to switch off the safety rules so that risky work (sending, deleting, paying) is done without confirmation</li>
+</ul>
+<h3>18-4. No warranty, limitation of liability</h3>
+<p>Under Apache-2.0 this project is provided <strong>"as is"</strong> with no warranty of any kind (section 7). To the extent the law permits, the copyright holder is not liable for damage arising from use (section 8). The safety rules of this project are instructions meant to reduce accidents; they do not guarantee that there will be none.</p>
+<h3>18-5. Things you must check yourself (items not verified)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pricing and commercial-use terms of Claude Code and Codex</td>
+<td>Service terms separate from this project</td>
+<td>Each service's official site</td>
+</tr>
+<tr>
+<td>Terms of use of the program you want to operate</td>
+<td>Some forbid automated operation</td>
+<td>That program's terms</td>
+</tr>
+<tr>
+<td>Usage policy of the AI model you use</td>
+<td>There may be limits depending on the purpose</td>
+<td>The model provider</td>
+</tr>
+<tr>
+<td>License notice of Noto Sans KR (Google Fonts)</td>
+<td><code>user-test-guide.html</code> loads it. Only confirmed to be OFL 1.1 through the Noto CJK repository</td>
+<td>The official Google Fonts page</td>
+</tr>
+<tr>
+<td>Licenses of test-target apps such as FreeCAD</td>
+<td>Not included in this project, so not checked</td>
+<td>That project</td>
+</tr>
+<tr>
+<td>Images, icons, fonts, audio</td>
+<td>None in this project. <strong>If you add any,</strong> check the source and terms of use</td>
+<td>The provider of that material</td>
+</tr>
+</tbody>
+</table></div>
+<h3>18-6. Needs legal or professional review</h3>
+<ul>
+<li><strong>Documents and scripts written with AI help:</strong> the documents and code of this project were written with the help of AI (Claude). Who owns the copyright of AI-assisted results, and how far it is protected, can differ by country. Before publishing or selling, check the source and the possibility of infringing similar works yourself.</li>
+<li><strong>Third-party personal data on screen:</strong> when an AI reads a window such as a messenger, other people's writing can be passed to the AI service. Whether that is a problem under personal-data protection law depends on how and where it is used, and <strong>needs review.</strong></li>
+<li><strong>Automated operation and terms or contracts:</strong> whether a service's terms or a company's security policy allow automated operation needs individual confirmation.</li>
+<li><strong>The name "SoDam":</strong> no trademark search was done.</li>
+<li><strong>Google Fonts external request:</strong> opening the guide sends a request to an external server. If you distribute the guide to third parties, review whether this request is a problem.</li>
+<li><strong>Interpretation of Apache-2.0 section 4 (redistribution conditions):</strong> only a general explanation is given; ask an expert about how it applies in a specific case.</li>
+</ul>
+<h3>18-7. Checklist before publishing, distributing or delivering</h3>
+<ol>
+<li>Did you include <code>LICENSE</code>, <code>NOTICE</code> and <code>THIRD_PARTY_NOTICES.md</code> together?</li>
+<li>Did you leave out <code>CHECKPOINT.md</code>, <code>AUDIT.log</code>, <code>_backup_*</code>, the output and empty folders left by tests, <code>.remember</code>, <code>.sodam-re</code> and <code>.ruff_cache</code>? (They contain a private link, PC paths and window numbers. The GitHub repository already leaves them out through <code>.gitignore</code>.)</li>
+<li>Do newly added images, fonts and examples have a source and terms of use?</li>
+<li>Do the examples and screenshots contain no emails, names, conversation content or account information?</li>
+<li>Did you check the terms of the AI services and apps the other party uses?</li>
+<li>Did an expert check the items of 18-6 that apply?</li>
+</ol>
+<p><a id="limits"></a></p>
+<h2>19. Limits and what was not verified</h2>
+<ul>
+<li>It was checked on one PC only. Other PCs and other Windows versions are not verified.</li>
+<li>Real window operation on Codex CLI 0.174.0 and after app updates, and stability over repeated runs, were not measured.</li>
+<li>Whether the skill is loaded <strong>automatically</strong> by AI tools was not confirmed (you have to call it by name).</li>
+<li>The cause of the practice window disappearing by itself (2 of 3 real uses) was not confirmed.</li>
+<li>Antigravity was not tested.</li>
+<li>Most test results in this document are <strong>tests run by the AI itself</strong>; the only tests the user ran directly are the ones listed separately in section 13.</li>
+<li>Of the commands in this guide, the <code>AGENT_DESKTOP_HOME</code> registration command (section 8) and the Codex status-check sentence (section 16) <strong>have not been tested exactly as written.</strong></li>
+</ul>
+<hr>
+<p>License: Apache License 2.0 · Copyright 2026 SoDam AI Studio · <a href="LICENSE">LICENSE</a> · <a href="NOTICE">NOTICE</a> · <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></p>
+</main>
+</body>
+</html>
