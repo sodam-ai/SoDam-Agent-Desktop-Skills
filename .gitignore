@@ -18,6 +18,7 @@ tests/manual/_claude-desktop-work/
 # Folders created automatically by tools
 .remember/
 .sodam-re/
+.omc/
 .ruff_cache/
 __pycache__/
 *.pyc
@@ -29,3 +30,4 @@ __pycache__/
 *.pem
 *.key
 *.pfx
+
