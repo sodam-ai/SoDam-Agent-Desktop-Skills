@@ -1,0 +1,10 @@
+sodam-desktop (SoDam-Agent-Desktop-Skills)
+Copyright 2026 SoDam AI Studio
+
+This work is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full text.
+
+This work does not copy or include the source code or the official skill of
+agent-desktop (https://github.com/vercel-labs/agent-desktop). It only describes how to use
+that tool safely. See THIRD_PARTY_NOTICES.md for the third-party materials
+that are used or referred to, and for their licenses.
