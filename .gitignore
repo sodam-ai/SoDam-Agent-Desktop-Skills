@@ -1,0 +1,33 @@
+# GitHub에 올리지 않는 것 / Files that are NOT uploaded to GitHub
+
+# 내부 작업 기록: 이 PC의 경로, 비공개 링크, 창 번호가 들어 있음
+# Internal work records: contain this PC's paths, a private link, window numbers
+CHECKPOINT.md
+AUDIT.log
+
+# 수정 전 백업
+# Backups made before edits
+_backup_*/
+
+# 시험이 남긴 산출물·빈 폴더
+# Output and empty folders left by tests
+tests/manual/_nofile-work/
+tests/manual/_claude-desktop-work/
+
+# 도구가 자동으로 만든 폴더
+# Folders created automatically by tools
+.remember/
+.sodam-re/
+.omc/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# 비밀 정보가 실수로 들어가는 것을 막는 안전망
+# Safety net against secrets slipping in
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+

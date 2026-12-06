@@ -1,0 +1,10 @@
+sodam-desktop 규칙대로, 아래 시험 하나만 해 주세요. 이 시험에 한해서만 창 조작을 허가합니다. 끝나면 다시 읽기 전용입니다.
+
+[대상] 제목이 정확히 "소담 시험창"인 창 딱 1개. 아래 명령이 직접 찾습니다. 1개가 아니면 아무것도 하지 말고 멈추세요.
+[금지] headed, force, press, type, 프로세스 강제 종료, 설정·권한·환경변수 영구 변경, 작업 폴더·문서·프로젝트에 파일 생성, 다른 창 조작. 오류가 나면 재시도하지 말고 오류 코드만 알려 주세요. 창은 닫지 마세요(제가 닫습니다).
+[허용 확인] agent-desktop이 자기 상태 폴더(C:\Users\PC\AppData\Local\agent-desktop-state)에 refmap.json 같은 내부 파일을 쓰는 것은 이 명령의 정상 동작이며 허용합니다.
+[실행] 아래 PowerShell 한 줄을 그대로 한 번만 실행하세요(환경변수는 이 명령 안에서만 지정됩니다).
+
+$env:AGENT_DESKTOP_HOME='C:\Users\PC\AppData\Local\agent-desktop-state'; $T=20000; function K($c){-join($c|%{[char]$_})}; $title=K 0xC18C,0xB2F4,0x20,0xC2DC,0xD5D8,0xCC3D; $nm=K 0xC774,0xB984; $ag=K 0xB3D9,0xC758; $fr=K 0xACFC,0xC77C; $pe=K 0xBC30; $ok=K 0xD655,0xC778; $rs=K 0xACB0,0xACFC; $ws=@((agent-desktop list-windows --app powershell.exe --timeout-ms $T|ConvertFrom-Json).data|?{$_.title -eq $title}); if($ws.Count -ne 1){'STOP windows='+$ws.Count}else{ $W=$ws[0].id; function Ref($r,$n){(agent-desktop find --window-id $W --role $r --name $n --first --timeout-ms $T|ConvertFrom-Json).data.match.ref_id}; $o=@(); $o+=(agent-desktop set-value (Ref 'textfield' $nm) 'claude-desktop-test' --timeout-ms $T|ConvertFrom-Json).ok; $o+=(agent-desktop check (Ref 'checkbox' $ag) --timeout-ms $T|ConvertFrom-Json).ok; $o+=(agent-desktop set-value (Ref 'combobox' $fr) $pe --timeout-ms $T|ConvertFrom-Json).ok; $o+=(agent-desktop click (Ref 'button' $ok) --timeout-ms $T|ConvertFrom-Json).ok; Start-Sleep 1; $m=(agent-desktop find --window-id $W --text $rs --timeout-ms $T|ConvertFrom-Json).data.matches|Sort-Object {$_.name.Length} -Descending|Select-Object -First 1; 'steps='+($o -join ','); 'match='+($m.name -eq ($rs+': name=claude-desktop-test;agree=True;combo='+$pe+';pw_len=0;file=fail')) }
+
+[보고] 한국어 5줄 이내: 1) 'steps=' 줄과 'match=' 줄(또는 STOP 줄) 그대로 2) 오류가 있으면 오류 코드 3) 이 앱(Claude 데스크탑)이 sodam-desktop 스킬을 자동으로 불러왔는지 아닌지 4) 작업 폴더·문서에 만들거나 바꾼 파일 없음 여부. 확실하지 않으면 추정이라고 쓰세요. 결과줄 원문은 출력하지 마세요.
