@@ -25,7 +25,7 @@
 | [7](#quickstart) | Quick start | General users |
 | [8](#config) | Configuration | General users, administrators |
 | [9](#usage) | How to use | General users |
-| [10](#how) | How it works and structure | Developers, administrators |
+| [10](#how) | How it works and structure (workflow and architecture) | Developers, administrators |
 | [11](#commands) | Command list | Developers, administrators |
 | [12](#test) | Test, build, deploy | Developers |
 | [13](#history) | Update summary | Everyone |
@@ -337,7 +337,7 @@ Run real-window tests **only when no personal work is open and nobody is typing.
 4. The practice window opens in a way that **creates no file on disk.** Check the result with the result line on screen; the `;file=fail` at the end of the line means "intentionally not saved".
 
 <a id="how"></a>
-## 10. How it works and structure
+## 10. How it works and structure (workflow and architecture)
 
 ### Workflow
 
@@ -358,7 +358,7 @@ Reads the result again to confirm -> reports to the user
 
 It repeats **observe → act → confirm** each time. It does not trust `ok: true` alone; it reads the result inside the app again.
 
-### Structure
+### Structure (architecture)
 
 | Layer | Role | This project's part |
 |---|---|---|
@@ -626,7 +626,7 @@ Under Apache-2.0 this project is provided **"as is"** with no warranty of any ki
 | Pricing and commercial-use terms of Claude Code and Codex | Service terms separate from this project | Each service's official site |
 | Terms of use of the program you want to operate | Some forbid automated operation | That program's terms |
 | Usage policy of the AI model you use | There may be limits depending on the purpose | The model provider |
-| License notice of Noto Sans KR (Google Fonts) | `user-test-guide.html` loads it. Only confirmed to be OFL 1.1 through the Noto CJK repository | The official Google Fonts page |
+| License notice of Noto Sans KR (Google Fonts) | `user-test-guide.html` loads it. Confirmed as OFL 1.1 (copyright Adobe) in the Google Fonts repository on 2026-12-07. The notice on the file actually delivered to the browser is not checked | The official Google Fonts page |
 | Licenses of test-target apps such as FreeCAD | Not included in this project, so not checked | That project |
 | Images, icons, fonts, audio | None in this project. **If you add any,** check the source and terms of use | The provider of that material |
 
