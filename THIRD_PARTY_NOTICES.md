@@ -10,7 +10,7 @@ This file lists third-party materials this project uses or refers to. The projec
 |---|---|---|---|---|
 | [agent-desktop](https://github.com/vercel-labs/agent-desktop) 1.3.1 (vercel-labs) | 이 스킬이 안전하게 쓰도록 돕는 대상 프로그램. 사용자가 npm으로 따로 설치 | Apache-2.0 | 아니오 (코드·공식 스킬을 복사하지 않음) | 직접 확인: GitHub 저장소 정보와 npm 정보가 모두 Apache-2.0 |
 | Apache License 2.0 원문 | `LICENSE` 파일 | 해당 없음 (라이선스 본문) | 예 | 직접 확인: apache.org 원문과 agent-desktop 저장소의 사본이 바이트 단위로 같음 (11,358바이트) |
-| Noto Sans KR (Google Fonts) | `user-test-guide.html`이 보는 순간 인터넷(fonts.googleapis.com)에서 글꼴을 불러옴 | SIL Open Font License 1.1 | 아니오 (글꼴 파일을 넣지 않음) | 부분 확인: Noto CJK 저장소 `Sans/LICENSE`가 OFL 1.1임. Google Fonts가 배포하는 파일의 라이선스 표기는 직접 확인하지 않음 |
+| Noto Sans KR (Google Fonts) | `user-test-guide.html`이 보는 순간 인터넷(fonts.googleapis.com)에서 글꼴을 불러옴 | SIL Open Font License 1.1 | 아니오 (글꼴 파일을 넣지 않음) | 직접 확인(2026-12-07): Google Fonts 저장소(google/fonts)의 `ofl/notosanskr`에서 METADATA가 `license: "OFL"`, `OFL.txt`가 SIL OFL 1.1이며 저작권 표시는 Adobe(Source Han Sans 기반). 글꼴 파일은 포함하지 않고 링크로만 불러옴. 사용자 PC에 실제로 내려오는 파일의 표기는 직접 확인하지 않음 |
 | Claude Code, Claude Desktop (Anthropic) | 이 스킬을 읽고 쓰는 AI 도구 | 각 서비스 이용약관 | 아니오 | 약관·요금·상업 이용 조건은 확인하지 않음. 공식 사이트에서 확인 필요 |
 | Codex CLI, Codex Desktop (OpenAI) | 이 스킬을 읽고 쓰는 AI 도구 | 각 서비스 이용약관 | 아니오 | 약관·요금·상업 이용 조건은 확인하지 않음. 공식 사이트에서 확인 필요 |
 | FreeCAD 1.1.3 | 읽기 전용 측정과 빈 문서 시험의 대상 앱 (`measurements.md`) | FreeCAD 프로젝트 조건 | 아니오 | 라이선스는 확인하지 않음 |
