@@ -91,7 +91,7 @@ There is a tool called **agent-desktop** ([official repository](https://github.c
 | Tool (version on this PC) | Installed | Used | Operated (passed at least once on the practice window) | Known conditions |
 |---|---|---|---|---|
 | Claude Code CLI 2.1.337 | Confirmed | 5 user tests (2026-11-20 to 21; guide steps 1–7 passed, step 8 conditionally passed) | Passed 2026-12-05 | Call it by name to be safe |
-| Codex CLI 0.174.0 | Confirmed | Answered rule questions correctly (2026-12-06) | Passed 2026-12-05 **on 0.172.0**. **Window operation on 0.174.0 not verified** | Add `SKILL.md를 읽고` ("read SKILL.md") to the sentence. `AGENT_DESKTOP_HOME` must be set inside the command. Automatic selection not verified |
+| Codex CLI 0.174.0 | Confirmed | Answered rule questions correctly (2026-12-06) | Passed 2026-12-05. **Believed to be on 0.174.0, but this is an inference** (0.174.0 was installed 2026-12-05 13:10 and the tested windows were opened after that, but the test window could not be tied directly to a process). On 0.172.0 it was tested 2026-11-26 | Add `SKILL.md를 읽고` ("read SKILL.md") to the sentence. `AGENT_DESKTOP_HOME` must be set inside the command. Automatic selection not verified |
 | Claude Desktop 18.35363.2.0 | Confirmed | 6 of 6 questions in a new session | Passed 2026-12-06 | Not loaded automatically. Call it directly |
 | Codex Desktop 26.1201.5006.0 | Confirmed | Confirmed by making it read the guide file directly | Passed 2026-12-06 (app version at the time of the pass was not recorded; the 12-05 check recorded 26.1123) | Automatic loading not verified. `AGENT_DESKTOP_HOME` must be set inside the command |
 | Antigravity | Not installed, not tested | Not tested | Not tested | Only the possibility is kept open (role as advisor only was confirmed) |
@@ -652,7 +652,7 @@ Under Apache-2.0 this project is provided **"as is"** with no warranty of any ki
 ## 19. Limits and what was not verified
 
 - It was checked on one PC only. Other PCs and other Windows versions are not verified.
-- Real window operation on Codex CLI 0.174.0 and after app updates, and stability over repeated runs, were not measured.
+- Window operation on Codex CLI 0.174.0 was not confirmed directly and is only inferred (see the table above). Real window operation after app updates, and stability over repeated runs, were not measured.
 - Whether the skill is loaded **automatically** by AI tools was not confirmed (you have to call it by name).
 - The cause of the practice window disappearing by itself (2 of 3 real uses) was not confirmed.
 - Antigravity was not tested.
